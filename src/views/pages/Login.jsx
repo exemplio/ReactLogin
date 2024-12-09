@@ -5,11 +5,32 @@ import { useSelector, useDispatch } from 'react-redux'
 import {
   useColorModes,
 } from '@coreui/react'
+import ApiServices from '../../services/api_services';
 
 const Login = () => {
   const dispatch = useDispatch()
   const { isColorModeSet, setColorMode } = useColorModes('coreui-free-react-admin-template-theme')
+  const saveData = async () => {
 
+      let bodyPeticion = {
+        structuredQuery: {
+          from: [
+            {
+              collectionId: "trabajadores"
+            }
+          ],
+          where: {
+            compositeFilter: {
+              op: "AND",
+              filters: [] // Asegúrate de que este arreglo esté inicializado
+            }
+          }
+        }
+      };
+      ApiServices.getService(bodyPeticion)
+
+  };
+  
   return (
     <div className="bg-body-tertiary min-vh-100 d-flex flex-row align-items-center">
       <div className="container">
@@ -40,7 +61,7 @@ const Login = () => {
                       <div className="row">
                         <div className="xs={6}">
                           <button color="primary" className="px-4" 
-                            onClick={() => setColorMode('dark')}>
+                            onClick={() => saveData()}>
                             Login
                           </button>
                         </div>
