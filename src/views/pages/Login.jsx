@@ -1,103 +1,108 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import { cilLockLocked, cilUser } from '@coreui/icons'
-import { useSelector, useDispatch } from 'react-redux'
-import {
-  useColorModes,
-} from '@coreui/react'
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { cilLockLocked, cilUser } from '@coreui/icons';
+import { useSelector, useDispatch } from 'react-redux';
+import { useColorModes } from '@coreui/react';
 import ApiServices from '../../services/api_services';
+import { useState, useRef } from 'react';
+import ModalComponent from '../../modals/Modals';
 
 const Login = () => {
-  const dispatch = useDispatch()
-  const { isColorModeSet, setColorMode } = useColorModes('coreui-free-react-admin-template-theme')
-  const saveData = async () => {
-
-      let bodyPeticion = {
-        structuredQuery: {
-          from: [
-            {
-              collectionId: "trabajadores"
-            }
-          ],
-          where: {
-            compositeFilter: {
-              op: "AND",
-              filters: [] // Asegúrate de que este arreglo esté inicializado
-            }
-          }
+    const dispatch = useDispatch();
+    const { isColorModeSet, setColorMode } = useColorModes('coreui-free-react-admin-template-theme');
+    const userInput = useRef(null);
+    const [userValue, setUserValue] = useState(null);
+    const passwordInput = useRef(null);
+    const [passwordValue, setPasswordValue] = useState(null);
+    const [modalValue, setModalValue] = useState(null);
+    const saveData = async () => {
+      
+        let sendToService = {};
+        sendToService.dni = 123;
+        sendToService.email = '123';
+        if (userValue == null || userValue == undefined || userValue == '') {
+            setModalValue('Usuario vacío');
+            ModalComponent.ActiveModal('msgWarning');
+            return;
+        } else {
+            sendToService.name = userValue;
         }
-      };
-      ApiServices.getService(bodyPeticion)
+        if (passwordValue == null || passwordValue == undefined || passwordValue == '') {
+            setModalValue('Contraseña vacía');
+            ModalComponent.ActiveModal('msgWarning');
+            return;
+        } else {
+          sendToService.lastname = passwordValue;
+        }
+        ApiServices.getService(sendToService);
+    };
 
-  };
-  
-  return (
-    <div className="bg-body-tertiary min-vh-100 d-flex flex-row align-items-center">
-      <div className="container">
-        <div className="justify-content-center">
-            <div className="row">
-              <div className="col-lg-6 col-md-6 col-sm-6 col-12">
-                <div className="card p-4">
-                  <div className="card-body">
-                    <div>
-                      <h1>Login</h1>
-                      <p className="text-body-secondary">Sign In to your account</p>
-                      <div className="mb-3 input-group">
-                        <div>
-                          <img icon={cilUser} />
+    return (
+        <div className="min-vh-100 d-flex align-items-center">
+            <div className="container">
+                <div className="justify-content-center">
+                    <div className="row">
+                        <div className="col-lg-12 col-md-12 col-sm-12 col-12">
+                            <div className="card p-4">
+                                <div className="card-body">
+                                    <div>
+                                        <h1>L</h1>
+                                        <p className="text-body-secondary">Iniciar sesión</p>
+                                        <div className="input-group mb-3">
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Username"
+                                                ref={userInput}
+                                                onChange={() => setUserValue(userInput.current.value)}
+                                            />
+                                            <input
+                                                type="password"
+                                                className="form-control"
+                                                placeholder="Password"
+                                                ref={passwordInput}
+                                                onChange={() => setPasswordValue(passwordInput.current.value)}
+                                            />
+                                        </div>
+                                        <div className="row">
+                                            <div className="col-lg-6 col-md-6 col-sm-6 col-12">
+                                                <button
+                                                    className="btn btn-primary"
+                                                    style={{
+                                                        width: '100%',
+                                                    }}
+                                                    onClick={() => saveData()}>
+                                                    Iniciar sesión
+                                                </button>
+                                            </div>
+                                            <div className="col-lg-6 col-md-6 col-sm-6 col-12">
+                                                <button
+                                                    color="link"
+                                                    className="btn btn-secondary"
+                                                    style={{
+                                                        width: '100%',
+                                                    }}>
+                                                    Recuperar
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <Link to="/register">
+                                    <button color="primary" className="mt-3" tabIndex={-1}>
+                                        Registrarse
+                                    </button>
+                                </Link>
+                            </div>
                         </div>
-                        <input placeholder="Username" autoComplete="username" />
-                      </div>
-                      <div className="mb-4 input-group">
-                        <div className="input-group">
-                          <img icon={cilLockLocked} />
-                        </div>
-                        <input
-                          type="password"
-                          placeholder="Password"
-                          autoComplete="current-password"
-                        />
-                      </div>
-                      <div className="row">
-                        <div className="xs={6}">
-                          <button color="primary" className="px-4" 
-                            onClick={() => saveData()}>
-                            Login
-                          </button>
-                        </div>
-                        <div className="text-right xs">
-                          <button color="link" className="px-0">
-                            Forgot password?
-                          </button>
-                        </div>
-                      </div>
                     </div>
-                  </div>
                 </div>
-              </div>
-              <div className="col-lg-6 col-md-6 col-sm-6 col-12">
-                <div className="card text-white bg-primary py-5">
-                  <div className="text-center card-body">
-                    <div>
-                      <h2>Sign up</h2>
-                      <p>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-                        tempor incididunt ut labore et dolore magna aliqua.
-                      </p>
-                      <Link to="/register">
-                        <button color="primary" className="mt-3" tabIndex={-1}>
-                          Register Now!
-                        </button>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
+            <ModalComponent.Modals modalBody={modalValue} />
         </div>
-      </div>
-    </div>
-  )
-}
+    );
+};
 
-export default Login
+export default Login;

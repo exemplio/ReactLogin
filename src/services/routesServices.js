@@ -1,7 +1,7 @@
 import Url from "./urls";
 
 class StaticNamesPath {
-  static signIn = `${Url.API_URL}${Url.CONTEXT_PATH}/sign_in_auth`;
+  static signIn = `${Url.API_URL}${Url.CONTEXT_PATH}`;
   static passwordGrant = `${Url.API_URL}${Url.CONTEXT_PATH}${Url.AUTH_CONTEXT_PATH}/password_grant`;
   static refresh = `${Url.API_URL}${Url.CONTEXT_PATH}${Url.AUTH_CONTEXT_PATH}/refresh`;
   static authorize = `${Url.API_URL}${Url.CONTEXT_PATH}/oauth/authorize`;

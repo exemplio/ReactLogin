@@ -1,5 +1,5 @@
 class Url{
-    static API_URL="https://f23nj1rx-8080.use2.devtunnels.ms";
+    static API_URL="http://127.0.0.1:8080";
     static CONTEXT_PATH="/api";
 }
 

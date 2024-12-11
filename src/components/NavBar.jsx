@@ -1,25 +1,26 @@
-import {Link} from 'react-router-dom';
-import React, { useContext,useEffect } from "react";
+import { Link } from 'react-router-dom';
+import React, { useContext, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 const menu = () => {
     return (
-        <div className='containerLogo d-flex'>
-            <div className='col-12 d-flex justify-content-end'>
-                <nav className="navbar fixed-top navbar-expand-lg navbar-dark bg-dark">
-                    <div className="container-fluid">
-                        <a className="navbar-brand text-logo" href="https://lovely-tiramisu-f7b40c.netlify.app">
+        <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+            <a className="navbar-brand" href="#">
+                Navbar
+            </a>
+            <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span className="navbar-toggler-icon"></span>
+            </button>
+            <div className="collapse navbar-collapse" style={{ justifyContent: 'end' }} id="navbarNav">
+                <ul className="navbar-nav">
+                    <li className="nav-item active">
+                        <a className="nav-link" href="#">
+                            Home <span className="sr-only">(current)</span>
                         </a>
-                        <button className="navbar-toggler" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
-                            aria-label="Toggle navigation">
-                            <span className="navbar-toggler-icon"></span>
-                        </button>
-
-                    </div>
-                </nav>
+                    </li>
+                </ul>
             </div>
-        </div>
-    )
-}
+        </nav>
+    );
+};
 
-export default menu
+export default menu;
