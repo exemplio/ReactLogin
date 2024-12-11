@@ -6,6 +6,7 @@ import { useColorModes } from '@coreui/react';
 import ApiServices from '../../services/api_services';
 import { useState, useRef } from 'react';
 import ModalComponent from '../../modals/Modals';
+import LoadingComponent from '../../util/LoadingComponent'
 
 const Login = () => {
     const dispatch = useDispatch();
@@ -16,7 +17,6 @@ const Login = () => {
     const [passwordValue, setPasswordValue] = useState(null);
     const [modalValue, setModalValue] = useState(null);
     const saveData = async () => {
-      
         let sendToService = {};
         sendToService.dni = 123;
         sendToService.email = '123';
@@ -38,6 +38,8 @@ const Login = () => {
     };
 
     return (
+        <>
+        <LoadingComponent.Loading/>
         <div className="min-vh-100 d-flex align-items-center">
             <div className="container">
                 <div className="justify-content-center">
@@ -102,6 +104,7 @@ const Login = () => {
             </div>
             <ModalComponent.Modals modalBody={modalValue} />
         </div>
+        </>
     );
 };
 
