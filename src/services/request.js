@@ -1,10 +1,8 @@
-import Utils from '../util/utils';
 import LoadingComponent from '../util/LoadingComponent';
 
 class Request {
-    static async sendGetService(uri, params, data) {
+    static async sendGetService(uri, headers) {
         let url = uri;
-        let headers = Utils.headers;
         // let token = await getToken();
         // if (token != null) {
         //   headers["Authorization"] = "bearer $token";
@@ -32,9 +30,8 @@ class Request {
         }
     }
 
-    static async sendPostService(uri, params) {
+    static async sendPostService(uri, body, headers) {
         let url = uri;
-        let headers = Utils.headers;
         LoadingComponent.ActiveLoading();
         // let token = await getToken();
         // if (token != null) {
@@ -47,7 +44,7 @@ class Request {
             fetch(url, {
                 method: 'POST',
                 headers: headers,
-                body: JSON.stringify(params),
+                body: JSON.stringify(body),
                 //   mode: 'no-cors'
             })
                 .then((response) => {
@@ -65,9 +62,8 @@ class Request {
         }
     }
 
-    static async sendPutService(uri, params, data) {
+    static async sendPutService(uri, body, headers) {
         let url = uri;
-        let headers = Utils.headers;
         // let token = await getToken();
         // if (token != null) {
         //   headers["Authorization"] = "bearer $token";
@@ -79,7 +75,7 @@ class Request {
             fetch(url, {
                 method: 'PUT',
                 headers: headers,
-                body: JSON.stringify(data),
+                body: JSON.stringify(body),
             })
                 .then((response) => {
                     if (!response.ok) {
@@ -96,7 +92,7 @@ class Request {
         }
     }
 
-    static async sendDeleteService(uri, params, data) {
+    static async sendDeleteService(uri, body) {
         let url = uri;
         let headers = Utils.headers;
         // let token = await getToken();
@@ -110,7 +106,7 @@ class Request {
             fetch(url, {
                 method: 'DELETE',
                 headers: headers,
-                body: JSON.stringify(data),
+                body: JSON.stringify(body),
             })
                 .then((response) => {
                     if (!response.ok) {

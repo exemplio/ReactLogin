@@ -1,12 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { cilLockLocked, cilUser } from '@coreui/icons';
 import { useSelector, useDispatch } from 'react-redux';
 import { useColorModes } from '@coreui/react';
 import ApiServices from '../../services/api_services';
 import { useState, useRef } from 'react';
 import ModalComponent from '../../modals/Modals';
-import LoadingComponent from '../../util/LoadingComponent'
 
 const Login = () => {
     const dispatch = useDispatch();
@@ -34,12 +32,11 @@ const Login = () => {
         } else {
           sendToService.lastname = passwordValue;
         }
-        ApiServices.getService(sendToService);
+        ApiServices.signIn(sendToService);
     };
 
     return (
         <>
-        <LoadingComponent.Loading/>
         <div className="min-vh-100 d-flex align-items-center">
             <div className="container">
                 <div className="justify-content-center">
