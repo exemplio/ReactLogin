@@ -5,10 +5,12 @@ import { useColorModes } from '@coreui/react';
 import ApiServices from '../../services/api_services';
 import { useState, useRef } from 'react';
 import ModalComponent from '../../modals/Modals';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const Login = () => {
     const dispatch = useDispatch();
     const { isColorModeSet, setColorMode } = useColorModes('coreui-free-react-admin-template-theme');
+    const navigate = useNavigate();
     const userInput = useRef(null);
     const [userValue, setUserValue] = useState(null);
     const passwordInput = useRef(null);
@@ -47,7 +49,7 @@ const Login = () => {
                                     <div>
                                         <h1>L</h1>
                                         <p className="text-body-secondary">Iniciar sesión</p>
-                                        <div className="input-group mb-3">
+                                        <div className="input-group mb-3" style={{paddingBottom:'10px'}}>
                                             <input
                                                 type="text"
                                                 className="form-control"
@@ -89,11 +91,9 @@ const Login = () => {
                                 </div>
                             </div>
                             <div>
-                                <Link to="/register">
-                                    <button color="primary" className="mt-3" tabIndex={-1}>
-                                        Registrarse
-                                    </button>
-                                </Link>
+                                <button onClick={() => navigate('/register')} color="primary" className="mt-3" tabIndex={-1}>
+                                    Registrarse
+                                </button>
                             </div>
                         </div>
                     </div>
